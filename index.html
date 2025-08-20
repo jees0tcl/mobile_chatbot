@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>✨ 강산과 함께하는 나만의 이야기</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* 기본 설정 및 변수 - 10-20대 여성 타겟 감성 디자인 */
+        :root {
+            --primary: #FF6B6B;      /* 따뜻한 코랄 */
+            --secondary: #4ECDC4;    /* 민트 */
+            --accent-pink: #FFB6D9;  /* 파스텔 핑크 */
+            --accent-purple: #D4A5FF; /* 파스텔 퍼플 */
+            --accent-yellow: #FFE66D; /* 파스텔 옐로우 */
+            --accent-blue: #87CEEB;  /* 파스텔 블루 */
+            --background: linear-gradient(135deg, #FFF5F5 0%, #FFE5EC 100%);
+            --text-primary: #2D3436;
+            --text-secondary: #636E72;
+            --white: #FFFFFF;
+            --shadow-soft: 0 8px 24px rgba(255, 107, 107, 0.12);
+            --shadow-bubble: 0 4px 16px rgba(78, 205, 196, 0.2);
+            --border-radius: 16px;
+            --animation-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow: hidden;
+            position: relative;
+            height: 100vh;
+        }
+
+        /* 배경 장식 요소 */
+        .background-decoration {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.1;
+            animation: floatUp 15s infinite linear;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.1;
+            }
+            90% {
+                opacity: 0.1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* 메인 컨테이너 */
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.95);
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 헤더 - 더 감성적으로 */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent-purple) 100%);
+            color: var(--white);
+            padding: 20px 16px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+
+        .header h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 메인 영역 - 중앙 디스플레이 */
+        .main-area {
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* 질문 표시 영역 */
+        .question-display {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary);
+            animation: fadeInDown 0.6s ease-out;
+            padding: 0 20px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 선택된 키워드 연결 영역 */
+        .keyword-connection-area {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 플로팅 키워드 버블 */
+        .floating-keyword {
+            position: absolute;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(212, 165, 255, 0.4);
+            animation: float-up 1.5s ease-out forwards, gentle-float 3s ease-in-out infinite;
+            animation-delay: 0s, 1.5s;
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 0;
+                transform: translateY(300px) scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(150px) scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes gentle-float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            33% {
+                transform: translateY(-10px) translateX(5px);
+            }
+            66% {
+                transform: translateY(5px) translateX(-5px);
+            }
+        }
+
+        /* 연결선 효과 */
+        .connection-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-purple), transparent);
+            animation: extend-line 1s ease-out forwards;
+            transform-origin: left center;
+        }
+
+        @keyframes extend-line {
+            0% {
+                width: 0;
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                width: 100px;
+                opacity: 0.6;
+            }
+        }
+
+        /* 스파클 효과 */
+        .sparkle {
+            position: absolute;
+            color: var(--accent-yellow);
+            font-size: 1.2rem;
+            animation: sparkle-burst 2s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes sparkle-burst {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.5) rotate(180deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.8) rotate(360deg) translateY(-20px);
+            }
+        }
+
+        /* 하단 선택지 영역 */
+        .bottom-selection-area {
+            position: relative;
+            background: rgba(255, 255, 255, 0.98);
+            border-top: 1px solid rgba(255, 107, 107, 0.1);
+            padding: 20px 16px;
+            flex-shrink: 0;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 선택지 그리드 */
+        .choice-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            max-height: 200px;
+            overflow-y: auto;
+            padding: 10px 0;
+        }
+
+        /* 선택 버블 */
+        .choice-bubble {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,182,217,0.3));
+            border: 2px solid var(--accent-pink);
+            border-radius: 25px;
+            padding: 12px 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s var(--animation-bounce);
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .choice-bubble::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transform: translate(-50%, -50%);
+            transition: all 0.5s ease;
+            z-index: -1;
+        }
+
+        .choice-bubble:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+            color: var(--white);
+        }
+
+        .choice-bubble:hover::before {
+            width: 200%;
+            height: 200%;
+        }
+
+        .choice-bubble.selecting {
+            animation: bubble-select-and-fly 1.5s ease-out forwards;
+        }
+
+        @keyframes bubble-select-and-fly {
+            0% {
+                transform: scale(1) translateY(0);
+            }
+            20% {
+                transform: scale(1.2) translateY(-5px);
+                background: linear-gradient(135deg, var(--primary), var(--secondary));
+                color: var(--white);
+            }
+            100% {
+                transform: scale(0.8) translateY(-400px);
+                opacity: 0;
+            }
+        }
+
+        /* 룰렛 컨테이너 - 하단에 배치 */
+        .roulette-bottom-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 10px;
+        }
+
+        /* 미니 룰렛 - 꽃 모양으로 변경 */
+        .mini-roulette-wrapper {
+            position: relative;
+            width: 140px;
+            height: 140px;
+        }
+
+        .mini-roulette {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: radial-gradient(circle at center, 
+                rgba(255,255,255,0.9) 0%, 
+                rgba(255,182,217,0.3) 30%,
+                rgba(212,165,255,0.5) 60%,
+                rgba(255,182,217,0.8) 100%);
+            position: relative;
+            box-shadow: 0 0 30px rgba(255,182,217,0.5), inset 0 0 20px rgba(255,255,255,0.8);
+            transition: transform 3s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+            border: 3px solid rgba(255,255,255,0.8);
+        }
+
+        .mini-roulette::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg 25deg,
+                rgba(255,182,217,0.4) 25deg 51.4deg,
+                transparent 51.4deg 77deg,
+                rgba(212,165,255,0.4) 77deg 102.8deg,
+                transparent 102.8deg 128deg,
+                rgba(255,239,109,0.4) 128deg 154.2deg,
+                transparent 154.2deg 180deg,
+                rgba(135,206,235,0.4) 180deg 205.6deg,
+                transparent 205.6deg 231deg,
+                rgba(78,205,196,0.4) 231deg 257deg,
+                transparent 257deg 283deg,
+                rgba(255,107,107,0.4) 283deg 308.4deg,
+                transparent 308.4deg 334deg,
+                rgba(255,182,217,0.4) 334deg 360deg
+            );
+            animation: shimmer-rotate 20s linear infinite;
+        }
+
+        @keyframes shimmer-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .mini-roulette.spinning {
+            animation: spin-roulette 3s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+        }
+
+        @keyframes spin-roulette {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(calc(720deg + var(--final-rotation))); }
+        }
+
+        .roulette-pointer {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            z-index: 10;
+            animation: pointer-bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes pointer-bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        .roulette-items {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+        }
+
+        .roulette-item {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.9);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .roulette-item:hover {
+            transform: scale(1.2);
+            box-shadow: 0 5px 15px rgba(255,182,217,0.5);
+        }
+
+        /* 원형 배치 */
+        .roulette-item:nth-child(1) { 
+            left: 50%; top: 5px; 
+            transform: translateX(-50%);
+        }
+        .roulette-item:nth-child(2) { 
+            right: 10px; top: 20%; 
+        }
+        .roulette-item:nth-child(3) { 
+            right: 10px; bottom: 20%; 
+        }
+        .roulette-item:nth-child(4) { 
+            left: 50%; bottom: 5px; 
+            transform: translateX(-50%);
+        }
+        .roulette-item:nth-child(5) { 
+            left: 10px; bottom: 20%; 
+        }
+        .roulette-item:nth-child(6) { 
+            left: 10px; top: 20%; 
+        }
+        .roulette-item:nth-child(7) { 
+            left: 50%; top: 50%; 
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+            color: white;
+        }
+
+        .spin-button {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border: none;
+            border-radius: 25px;
+            padding: 20px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .spin-button::after {
+            content: '💝';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            animation: heart-pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heart-pulse {
+            0%, 100% { transform: translateY(-50%) scale(1); }
+            50% { transform: translateY(-50%) scale(1.2); }
+        }
+
+        @keyframes slot-machine {
+            0%, 100% { transform: translateY(-50%) rotate(0deg); }
+            50% { transform: translateY(-50%) rotate(360deg); }
+        }
+
+        .spin-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+        }
+
+        .spin-button:disabled {
+            background: #e0e0e0;
+            cursor: not-allowed;
+            animation: none;
+        }
+
+        /* 진행 표시 */
+        .progress-indicator {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 100;
+        }
+
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 107, 107, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .progress-dot.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transform: scale(1.3);
+            box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+        }
+
+        .progress-dot.completed {
+            background: var(--secondary);
+        }
+
+        /* 시작 화면 */
+        .intro-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .character-avatar {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--white);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .speech-bubble {
+            background: var(--white);
+            border: 2px solid var(--secondary);
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin: 20px auto;
+            max-width: 320px;
+            position: relative;
+            animation: bounce-in 0.5s ease-out;
+        }
+
+        @keyframes bounce-in {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* 최종 확인 버튼 */
+        .confirm-button {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent-purple));
+            background-size: 200% 200%;
+            animation: gradient-flow 3s ease infinite;
+            color: var(--white);
+            border: none;
+            border-radius: 30px;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 25px rgba(255, 107, 107, 0.3);
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes gradient-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .confirm-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(255, 107, 107, 0.4);
+        }
+
+        /* 완성 축하 효과 */
+        .celebration-effect {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--accent-yellow);
+            border-radius: 50%;
+        }
+
+        @keyframes firework-explode {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--x), var(--y)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* 완성 화면 */
+        .completion-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 40px 20px;
+        }
+
+        .completion-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite;
+            margin-bottom: 30px;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        .story-preview {
+            background: linear-gradient(135deg, rgba(255,182,217,0.2), rgba(212,165,255,0.2));
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .start-story-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border: none;
+            border-radius: 30px;
+            padding: 18px 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 25px rgba(255, 107, 107, 0.3);
+            transition: all 0.3s ease;
+            animation: pulse-button 2s infinite;
+        }
+
+        @keyframes pulse-button {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .start-story-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(255, 107, 107, 0.4);
+        }
+
+        /* 채팅 화면 */
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            padding-bottom: 30px;
+        }
+
+        /* 로딩 화면 */
+        .loading-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .loading-hearts {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .heart-loader {
+            font-size: 2rem;
+            animation: heart-beat 1.5s infinite ease-in-out;
+        }
+
+        .heart-loader:nth-child(1) { animation-delay: 0s; }
+        .heart-loader:nth-child(2) { animation-delay: 0.2s; }
+        .heart-loader:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes heart-beat {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(1.3);
+                opacity: 1;
+            }
+        }
+
+        /* 화면 전환 */
+        .screen {
+            display: none;
+            height: 100%;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 채팅 화면 */
+        #chatScreen {
+            display: none;
+        }
+
+        #chatScreen.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 모바일 최적화 */
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+            }
+            
+            .choice-bubble {
+                padding: 10px 16px;
+                font-size: 0.85rem;
+            }
+            
+            .floating-keyword {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 배경 장식 -->
+    <div class="background-decoration" id="bgDecoration"></div>
+
+    <!-- 축하 효과 -->
+    <div class="celebration-effect" id="celebrationEffect"></div>
+
+    <!-- 메인 컨테이너 -->
+    <div class="container">
+        <!-- 시작 화면 -->
+        <div id="introScreen" class="screen active">
+            <div class="header">
+                <h1>✨ 강산과 나만의 이야기 ✨</h1>
+            </div>
+            <div class="main-area">
+                <div class="intro-container">
+                    <div class="character-avatar">😊</div>
+                    <div class="speech-bubble">
+                        안녕! 나는 NCHIVE 강산이야! 💕<br>
+                        너와 함께 특별한 이야기를 만들고 싶어!
+                    </div>
+                    <button class="confirm-button" onclick="startStoryCreation()">
+                        이야기 만들러 가기 ✨
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 키워드 선택 화면 -->
+        <div id="keywordScreen" class="screen">
+            <div class="header">
+                <h1>✨ 강산과 나만의 이야기 ✨</h1>
+                <div class="progress-indicator">
+                    <div class="progress-dot" data-step="1"></div>
+                    <div class="progress-dot" data-step="2"></div>
+                    <div class="progress-dot" data-step="3"></div>
+                    <div class="progress-dot" data-step="4"></div>
+                    <div class="progress-dot" data-step="5"></div>
+                </div>
+            </div>
+            
+            <div class="main-area">
+                <div class="question-display">
+                    <div class="question-text" id="questionText">오늘은 누구와 함께할까?</div>
+                </div>
+                
+                <div class="keyword-connection-area" id="connectionArea">
+                    <!-- 선택된 키워드들이 여기에 떠다님 -->
+                </div>
+            </div>
+            
+            <div class="bottom-selection-area">
+                <div class="choice-container" id="choiceContainer">
+                    <!-- 선택지들이 여기에 동적으로 추가됩니다 -->
+                </div>
+                
+                <!-- 룰렛 컨테이너 (처음엔 숨김) -->
+                <div class="roulette-bottom-container" id="rouletteContainer" style="display: none;">
+                    <div class="mini-roulette-wrapper">
+                        <div class="roulette-pointer">💖</div>
+                        <div class="mini-roulette" id="miniRoulette">
+                            <div class="roulette-items">
+                                <div class="roulette-item">🌧️</div>
+                                <div class="roulette-item">❄️</div>
+                                <div class="roulette-item">🌙</div>
+                                <div class="roulette-item">🎂</div>
+                                <div class="roulette-item">🎪</div>
+                                <div class="roulette-item">🌸</div>
+                                <div class="roulette-item">🍁</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="spin-button" onclick="spinRoulette()">
+                        특별 이벤트!! ✨
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 완성 화면 -->
+        <div id="completionScreen" class="screen">
+            <div class="header">
+                <h1>✨ 강산과 나만의 이야기 ✨</h1>
+            </div>
+            
+            <div class="main-area">
+                <div class="completion-container">
+                    <div class="completion-title">🎉 이야기가 완성되었어요! 🎉</div>
+                    <div class="story-preview" id="storyPreview">
+                        <!-- 완성된 키워드 조합 표시 -->
+                    </div>
+                    <button class="start-story-btn" onclick="startStory()">
+                        이야기 시작하기 💕
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 로딩 화면 -->
+        <div id="loadingScreen" class="screen">
+            <div class="header">
+                <h1>✨ 강산과 나만의 이야기 ✨</h1>
+            </div>
+            
+            <div class="main-area">
+                <div class="loading-container">
+                    <div class="loading-hearts">
+                        <span class="heart-loader">💕</span>
+                        <span class="heart-loader">💖</span>
+                        <span class="heart-loader">💗</span>
+                    </div>
+                    <div style="font-size: 1.1rem; color: var(--primary); font-weight: 500;">
+                        강산이 특별한 이야기를 만들고 있어요...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 채팅 스토리 화면 -->
+        <div id="chatScreen" class="screen">
+            <div class="header">
+                <h1>✨ 강산과 나만의 이야기 ✨</h1>
+            </div>
+            
+            <div class="chat-container" id="chatContainer">
+                <!-- 채팅 메시지들이 여기에 동적으로 추가됩니다 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 전역 변수
+        let selectedKeywords = {
+            who: null,
+            where: null,
+            how: null,
+            what: null,
+            special: null
+        };
+        
+        let currentStep = 1;
+        let userName = '';
+        let keywordPositions = [];
+
+        // 스텝별 선택지 데이터
+        const stepData = {
+            1: {
+                question: '오늘은 누구와 함께할까?',
+                category: 'who',
+                choices: [
+                    { value: '강산', label: '강산 혼자' },
+                    { value: '강산과 친구들', label: '강산과 친구들' },
+                    { value: '어린 강산', label: '어린 시절 강산' },
+                    { value: '부끄러운 강산', label: '부끄러운 강산' },
+                    { value: '멋진 강산', label: '멋있는 강산' }
+                ]
+            },
+            2: {
+                question: '어디서 만날까?',
+                category: 'where',
+                choices: [
+                    { value: '학교', label: '🏫 학교' },
+                    { value: '카페', label: '☕ 카페' },
+                    { value: '집', label: '🏠 집' },
+                    { value: '공원', label: '🌳 공원' },
+                    { value: '편의점', label: '🏪 편의점' },
+                    { value: '놀이공원', label: '🎢 놀이공원' },
+                    { value: '바닷가', label: '🏖️ 바닷가' }
+                ]
+            },
+            3: {
+                question: '어떻게 만날까?',
+                category: 'how',
+                choices: [
+                    { value: '우연히', label: '우연히 마주쳐서' },
+                    { value: '약속', label: '약속해서' },
+                    { value: '갑자기', label: '갑자기 나타나서' },
+                    { value: '기다리고', label: '기다리고 있어서' }
+                ]
+            },
+            4: {
+                question: '뭐하면서 놀까?',
+                category: 'what',
+                choices: [
+                    { value: '게임', label: '🎮 게임' },
+                    { value: '대화', label: '💬 수다' },
+                    { value: '산책', label: '🚶 산책' },
+                    { value: '요리', label: '🍳 요리' },
+                    { value: '음악', label: '🎵 음악' },
+                    { value: '사진', label: '📸 사진' },
+                    { value: '춤', label: '💃 춤' },
+                    { value: '공부', label: '📚 공부' }
+                ]
+            }
+        };
+
+        // 룰렛 아이템
+        const rouletteItems = [
+            '비 오는 날',
+            '눈 오는 날',
+            '밤늦게',
+            '생일',
+            '축제',
+            '벚꽃',
+            '단풍'
+        ];
+
+        // 초기화
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            createFloatingHearts();
+        });
+
+        // 앱 초기화
+        function initializeApp() {
+            const storedUser = localStorage.getItem('kangsan_user');
+            if (storedUser) {
+                const userData = JSON.parse(storedUser);
+                userName = userData.name;
+            }
+        }
+
+        // 배경 하트 애니메이션
+        function createFloatingHearts() {
+            const bgDecoration = document.getElementById('bgDecoration');
+            const hearts = ['💕', '💖', '💗', '💝', '💓'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                bgDecoration.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 20000);
+            }, 3000);
+        }
+
+        // 스토리 생성 시작
+        function startStoryCreation() {
+            if (!userName) {
+                userName = prompt('💕 이름을 알려주세요! 강산이가 부를 이름이에요:') || '친구';
+                localStorage.setItem('kangsan_user', JSON.stringify({
+                    name: userName,
+                    firstVisit: new Date().toISOString()
+                }));
+            }
+            
+            currentStep = 1;
+            selectedKeywords = {
+                who: null,
+                where: null,
+                how: null,
+                what: null,
+                special: null
+            };
+            keywordPositions = [];
+            
+            // 연결 영역 초기화
+            document.getElementById('connectionArea').innerHTML = '';
+            
+            showScreen('keywordScreen');
+            loadStep(1);
+        }
+
+        // 스텝 로드
+        function loadStep(step) {
+            const data = stepData[step];
+            if (!data) {
+                // 마지막 스텝 - 룰렛 표시
+                showRoulette();
+                return;
+            }
+            
+            // 질문 업데이트
+            document.getElementById('questionText').textContent = data.question;
+            
+            // 선택지 생성
+            const container = document.getElementById('choiceContainer');
+            container.innerHTML = '';
+            container.style.display = 'flex';
+            
+            // 룰렛 숨기기
+            document.getElementById('rouletteContainer').style.display = 'none';
+            
+            data.choices.forEach((choice, index) => {
+                const bubble = document.createElement('div');
+                bubble.className = 'choice-bubble';
+                bubble.textContent = choice.label;
+                bubble.dataset.value = choice.value;
+                
+                // 애니메이션 딜레이
+                bubble.style.animationDelay = `${index * 0.1}s`;
+                bubble.style.animation = 'fadeInUp 0.5s ease-out forwards';
+                
+                bubble.addEventListener('click', () => selectChoice(bubble, data.category));
+                container.appendChild(bubble);
+            });
+            
+            // 진행 표시 업데이트
+            updateProgress(step);
+        }
+
+        // 선택지 선택
+        function selectChoice(element, category) {
+            const value = element.dataset.value;
+            const label = element.textContent;
+            
+            // 선택 애니메이션
+            element.classList.add('selecting');
+            
+            // 중앙으로 떠오르는 키워드 생성
+            setTimeout(() => {
+                createFloatingKeyword(label, category);
+                selectedKeywords[category] = value;
+                
+                // 다음 스텝으로
+                setTimeout(() => {
+                    currentStep++;
+                    loadStep(currentStep);
+                }, 800);
+            }, 500);
+            
+            // 스파클 효과
+            createSparkles(element);
+        }
+
+        // 룰렛 표시
+        function showRoulette() {
+            // 질문 업데이트
+            document.getElementById('questionText').textContent = '특별한 포인트는?';
+            
+            // 선택지 숨기고 룰렛 보이기
+            document.getElementById('choiceContainer').style.display = 'none';
+            document.getElementById('rouletteContainer').style.display = 'flex';
+            
+            // 진행 표시 업데이트
+            updateProgress(5);
+        }
+
+        // 룰렛 돌리기
+        function spinRoulette() {
+            const wheel = document.getElementById('miniRoulette');
+            const button = event.target;
+            
+            button.disabled = true;
+            button.innerHTML = '두근두근... 💕';
+            
+            const randomIndex = Math.floor(Math.random() * 7);
+            const finalRotation = 720 + (randomIndex * 51.4) + (Math.random() * 30);
+            
+            wheel.style.setProperty('--final-rotation', `${finalRotation}deg`);
+            wheel.classList.add('spinning');
+            
+            setTimeout(() => {
+                wheel.classList.remove('spinning');
+                wheel.style.transform = `rotate(${finalRotation}deg)`;
+                
+                // 당첨된 아이템
+                const selectedSpecial = rouletteItems[randomIndex];
+                selectedKeywords.special = selectedSpecial;
+                
+                // 당첨 아이템 몽글몽글 올라가기
+                setTimeout(() => {
+                    const rouletteEmoji = ['🌧️', '❄️', '🌙', '🎂', '🎪', '🌸', '🍁'][randomIndex];
+                    createFloatingKeyword(`${rouletteEmoji} ${selectedSpecial}`, 'special');
+                    
+                    // 완성 축하 효과
+                    setTimeout(() => {
+                        celebrateCompletion();
+                    }, 1000);
+                }, 500);
+            }, 3000);
+        }
+
+        // 떠다니는 키워드 생성
+        function createFloatingKeyword(text, category) {
+            const connectionArea = document.getElementById('connectionArea');
+            const keyword = document.createElement('div');
+            keyword.className = 'floating-keyword';
+            keyword.textContent = text;
+            
+            // 위치 계산 (키워드들이 원형으로 배치)
+            const angle = (keywordPositions.length * 72) * Math.PI / 180; // 72도씩 회전
+            const radius = 100;
+            const centerX = connectionArea.offsetWidth / 2;
+            const centerY = connectionArea.offsetHeight / 2;
+            
+            const x = centerX + radius * Math.cos(angle) - 60;
+            const y = centerY + radius * Math.sin(angle) - 20;
+            
+            keyword.style.left = `${x}px`;
+            keyword.style.top = `${y}px`;
+            
+            connectionArea.appendChild(keyword);
+            keywordPositions.push({ element: keyword, x, y });
+            
+            // 연결선 생성
+            if (keywordPositions.length > 1) {
+                createConnectionLine(
+                    keywordPositions[keywordPositions.length - 2],
+                    keywordPositions[keywordPositions.length - 1]
+                );
+            }
+        }
+
+        // 연결선 생성
+        function createConnectionLine(from, to) {
+            const connectionArea = document.getElementById('connectionArea');
+            const line = document.createElement('div');
+            line.className = 'connection-line';
+            
+            const dx = to.x - from.x;
+            const dy = to.y - from.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+            
+            line.style.width = `${distance}px`;
+            line.style.left = `${from.x + 60}px`;
+            line.style.top = `${from.y + 20}px`;
+            line.style.transform = `rotate(${angle}deg)`;
+            
+            connectionArea.appendChild(line);
+        }
+
+        // 스파클 효과
+        function createSparkles(element) {
+            const rect = element.getBoundingClientRect();
+            const container = element.parentElement;
+            
+            for (let i = 0; i < 5; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.textContent = '✨';
+                sparkle.style.left = `${rect.left - container.getBoundingClientRect().left + rect.width / 2}px`;
+                sparkle.style.top = `${rect.top - container.getBoundingClientRect().top + rect.height / 2}px`;
+                sparkle.style.animationDelay = `${i * 0.1}s`;
+                container.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 2000);
+            }
+        }
+
+        // 완성 축하
+        function celebrateCompletion() {
+            // 불꽃놀이 효과
+            createFireworks();
+            
+            // 2초 후 완성 화면으로 전환
+            setTimeout(() => {
+                showCompletionScreen();
+            }, 2000);
+        }
+
+        // 불꽃놀이 효과
+        function createFireworks() {
+            const celebrationEffect = document.getElementById('celebrationEffect');
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.className = 'firework';
+                    firework.style.left = Math.random() * 100 + '%';
+                    firework.style.top = Math.random() * 100 + '%';
+                    firework.style.setProperty('--x', (Math.random() - 0.5) * 200 + 'px');
+                    firework.style.setProperty('--y', (Math.random() - 0.5) * 200 + 'px');
+                    firework.style.animation = 'firework-explode 1s ease-out forwards';
+                    firework.style.background = ['var(--primary)', 'var(--secondary)', 'var(--accent-pink)', 'var(--accent-purple)', 'var(--accent-yellow)'][Math.floor(Math.random() * 5)];
+                    
+                    celebrationEffect.appendChild(firework);
+                    
+                    setTimeout(() => firework.remove(), 1000);
+                }, i * 50);
+            }
+        }
+
+        // 완성 화면 표시
+        function showCompletionScreen() {
+            showScreen('completionScreen');
+            
+            // 스토리 미리보기 생성
+            const preview = document.getElementById('storyPreview');
+            preview.innerHTML = `
+                <div style="text-align: center;">
+                    <h3 style="color: var(--primary); margin-bottom: 20px;">선택한 키워드</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+                        <span style="background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple)); color: white; padding: 10px 20px; border-radius: 20px;">👤 ${selectedKeywords.who}</span>
+                        <span style="background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple)); color: white; padding: 10px 20px; border-radius: 20px;">📍 ${selectedKeywords.where}</span>
+                        <span style="background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple)); color: white; padding: 10px 20px; border-radius: 20px;">🎭 ${selectedKeywords.how}</span>
+                        <span style="background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple)); color: white; padding: 10px 20px; border-radius: 20px;">🎮 ${selectedKeywords.what}</span>
+                        <span style="background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple)); color: white; padding: 10px 20px; border-radius: 20px;">✨ ${selectedKeywords.special}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 스토리 시작
+        function startStory() {
+            showScreen('loadingScreen');
+            
+            // 2초 후 채팅 스토리 화면으로
+            setTimeout(() => {
+                showScreen('chatScreen');
+                startChatStory();
+            }, 2000);
+        }
+
+        // 채팅 스토리 시작
+        function startChatStory() {
+            const chatContainer = document.getElementById('chatContainer');
+            chatContainer.innerHTML = '';
+            
+            // 스토리 시나리오
+            const storyScenes = [
+                { type: 'narration', text: `${selectedKeywords.special}, ${selectedKeywords.where}에서 ${selectedKeywords.how} ${selectedKeywords.who}를 만났다.`, delay: 1000 },
+                { type: 'kangsan', text: `${userName}! 오늘 같은 날 ${selectedKeywords.what} 하기 딱 좋지 않아? 😊`, delay: 2500 },
+                { type: 'user-choice', options: ['완전 좋아! 바로 시작하자!', '오늘따라 더 재미있을 것 같아!'], delay: 4000 },
+                { type: 'kangsan', text: `역시 너랑은 뭘 해도 재미있어! ${selectedKeywords.what} 하면서 이야기도 나누자!`, delay: 5500 },
+                { type: 'narration', text: `시간 가는 줄 모르고 ${selectedKeywords.what}에 빠져들었다. 강산과 함께라면 평범한 일상도 특별해진다.`, delay: 7000 },
+                { type: 'kangsan', text: '오늘 정말 즐거웠어! 우리 다음에도 이렇게 만나자. 약속! 🤙', delay: 8500 },
+                { type: 'end', delay: 10000 }
+            ];
+            
+            // 순차적으로 메시지 표시
+            storyScenes.forEach(scene => {
+                setTimeout(() => {
+                    if (scene.type === 'narration') {
+                        addNarration(scene.text);
+                    } else if (scene.type === 'kangsan') {
+                        addKangsanMessage(scene.text);
+                    } else if (scene.type === 'user-choice') {
+                        addUserChoice(scene.options);
+                    } else if (scene.type === 'end') {
+                        addEndMessage();
+                    }
+                }, scene.delay);
+            });
+        }
+
+        // 내레이션 추가
+        function addNarration(text) {
+            const chatContainer = document.getElementById('chatContainer');
+            const narration = document.createElement('div');
+            narration.style.cssText = 'text-align: center; color: var(--text-secondary); font-style: italic; margin: 20px 0; padding: 15px; background: linear-gradient(135deg, rgba(255,182,217,0.1), rgba(212,165,255,0.1)); border-radius: 15px; animation: fadeIn 0.5s ease-out;';
+            narration.textContent = text;
+            chatContainer.appendChild(narration);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        // 강산 메시지 추가
+        function addKangsanMessage(text) {
+            const chatContainer = document.getElementById('chatContainer');
+            const message = document.createElement('div');
+            message.style.cssText = 'display: flex; gap: 10px; margin: 15px 0; animation: slideIn 0.5s ease-out;';
+            message.innerHTML = `
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">😊</div>
+                <div style="background: linear-gradient(135deg, rgba(78,205,196,0.1), rgba(255,107,107,0.1)); border: 2px solid var(--secondary); border-radius: 20px; padding: 12px 18px; max-width: 70%;">${text}</div>
+            `;
+            chatContainer.appendChild(message);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        // 사용자 선택지 추가
+        function addUserChoice(options) {
+            const chatContainer = document.getElementById('chatContainer');
+            const choiceDiv = document.createElement('div');
+            choiceDiv.style.cssText = 'display: flex; flex-direction: column; gap: 10px; margin: 20px 0;';
+            
+            options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.style.cssText = 'background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,182,217,0.2)); border: 2px solid var(--accent-pink); border-radius: 20px; padding: 12px 18px; cursor: pointer; transition: all 0.3s ease;';
+                btn.textContent = option;
+                btn.onclick = () => {
+                    addUserMessage(option);
+                    choiceDiv.remove();
+                };
+                choiceDiv.appendChild(btn);
+            });
+            
+            chatContainer.appendChild(choiceDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        // 사용자 메시지 추가
+        function addUserMessage(text) {
+            const chatContainer = document.getElementById('chatContainer');
+            const message = document.createElement('div');
+            message.style.cssText = 'display: flex; justify-content: flex-end; margin: 15px 0; animation: slideIn 0.5s ease-out;';
+            message.innerHTML = `
+                <div style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border-radius: 20px; padding: 12px 18px; max-width: 70%;">${text}</div>
+            `;
+            chatContainer.appendChild(message);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        // 종료 메시지
+        function addEndMessage() {
+            const chatContainer = document.getElementById('chatContainer');
+            const endDiv = document.createElement('div');
+            endDiv.style.cssText = 'text-align: center; margin: 30px 0;';
+            endDiv.innerHTML = `
+                <div style="font-size: 1.5rem; color: var(--primary); font-weight: 600; margin-bottom: 20px;">🎉 이야기 끝! 🎉</div>
+                <button onclick="startStoryCreation()" style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border: none; border-radius: 25px; padding: 12px 30px; font-size: 1rem; cursor: pointer;">새로운 이야기 만들기 ✨</button>
+            `;
+            chatContainer.appendChild(endDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        // CSS 애니메이션 추가
+        const animStyle = document.createElement('style');
+        animStyle.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            @keyframes slideIn {
+                from { opacity: 0; transform: translateX(-20px); }
+                to { opacity: 1; transform: translateX(0); }
+            }
+        `;
+        document.head.appendChild(animStyle);
+
+        // 진행 표시 업데이트
+        function updateProgress(step) {
+            const dots = document.querySelectorAll('.progress-dot');
+            dots.forEach((dot, index) => {
+                if (index < step - 1) {
+                    dot.classList.add('completed');
+                    dot.classList.remove('active');
+                } else if (index === step - 1) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active', 'completed');
+                }
+            });
+        }
+
+        // 화면 전환
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // fadeInUp 애니메이션
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
